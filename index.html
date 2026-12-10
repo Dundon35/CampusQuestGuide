@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071632">
+  <meta name="description" content="Explore, customize, and play Campus Quest, a 2D pixel-art campus adventure made for STI College Novaliches.">
+  <title>Campus Quest | Your Campus. Your Adventure.</title>
+  <link rel="icon" href="assets/app-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-wrap" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Campus Quest home">
+        <img class="pixel-art" src="assets/campus-quest-brand-icon.webp" alt="">
+        <span>Campus Quest</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-play" href="https://sticampusquest.vercel.app/" target="_blank" rel="noopener">Play</a>
+        <a href="#features">Game Features</a>
+        <a href="#customize">Customize</a>
+        <a href="#demo">Demo</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grid page-width">
+        <div class="hero-copy reveal">
+          <img class="hero-logo pixel-art" src="assets/campus-quest-logo.webp" alt="Campus Quest" id="heroTitle">
+          <h1 class="sr-only">Campus Quest</h1>
+          <p class="hero-tagline"><span>Your Campus.</span> <span>Your Character.</span> <span>Your Quest.</span></p>
+          <p class="hero-description">Explore a familiar campus in a whole new way. Customize your character, discover different locations, interact with fellow players, and experience student life through an interactive pixel-art world.</p>
+          <div class="hero-actions">
+            <a class="button hero-play" href="https://sticampusquest.vercel.app/" target="_blank" rel="noopener">Play the Game</a>
+          </div>
+        </div>
+      </div>
+      <canvas class="hero-crowd" id="heroCrowd" aria-hidden="true"></canvas>
+      <div class="skyline" aria-hidden="true"></div>
+      <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
+      <a class="scroll-cue" href="#features" aria-label="Scroll to Game Features"></a>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="featuresTitle">
+      <div class="page-width features-head reveal">
+        <div class="section-heading">
+          <h2 id="featuresTitle">Every hallway has a story.</h2>
+          <p>Walk the campus, meet other students, and turn everyday spaces into your next shared adventure.</p>
+        </div>
+        <div class="carousel-nav" role="group" aria-label="Browse features">
+          <button class="arrow-btn" id="featPrev" type="button" aria-label="Previous feature" disabled><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 1h2v2H7zM5 3h2v2H5zM3 5h2v2H3zM5 7h2v2H5zM7 9h2v2H7z"/></svg></button>
+          <button class="arrow-btn" id="featNext" type="button" aria-label="Next feature"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 1h2v2H3zM5 3h2v2H5zM7 5h2v2H7zM5 7h2v2H5zM3 9h2v2H3z"/></svg></button>
+        </div>
+      </div>
+
+      <div class="showcase reveal">
+        <div class="showcase-track" id="featureTrack" role="region" aria-label="Campus Quest features. Scroll sideways to see more." tabindex="0">
+          <article class="feature-card">
+            <div class="card-visual scene-visual">
+              <canvas id="sceneExplore" width="360" height="190" role="img" aria-label="A player character walking around the campus room"></canvas>
+            </div>
+            <div class="card-copy"><span class="pixel-number">01</span><h3>Campus Exploration</h3><p>Discover a virtual recreation of STI College Novaliches, from its familiar halls to its open campus spaces.</p></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-visual scene-visual">
+              <canvas id="sceneCustomize" width="360" height="190" role="img" aria-label="One character changing hairstyle, uniform and appearance"></canvas>
+            </div>
+            <div class="card-copy"><span class="pixel-number">02</span><h3>Character Customization</h3><p>Choose your character base, head style, and course uniform to make your campus identity your own.</p></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-visual scene-visual">
+              <canvas id="sceneMultiplayer" width="360" height="190" role="img" aria-label="Two players meeting and greeting each other"></canvas>
+            </div>
+            <div class="card-copy"><span class="pixel-number">03</span><h3>Multiplayer Interaction</h3><p>Explore the same pixel campus with other players and share the moment in real time.</p></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-visual scene-visual">
+              <canvas id="sceneProfessor" width="360" height="190" role="img" aria-label="A player walking up to a professor and starting a conversation"></canvas>
+            </div>
+            <div class="card-copy"><span class="pixel-number">04</span><h3>Interactive Environment</h3><p>Talk to campus characters, use doors and elevators, and discover game mechanics built into the world.</p></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-visual scene-visual">
+              <canvas id="sceneTag" width="360" height="190" role="img" aria-label="Two players playing a game of tag"></canvas>
+            </div>
+            <div class="card-copy"><span class="pixel-number">05</span><h3>Mini-Games</h3><p>Jump into activities such as Tag and compete with other players across the campus.</p></div>
+          </article>
+          <article class="feature-card">
+            <div class="card-visual scene-visual lift-scene">
+              <canvas id="liftFeatureCanvas" width="360" height="190" role="img" aria-label="A player character rises, moves across the room, and lands"></canvas>
+            </div>
+            <div class="card-copy"><span class="pixel-number">06</span><h3>Lift and Drop</h3><p>Grab your own character, drag them across the room, then release to set them down.</p></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="page-width showcase-foot">
+        <div class="step-dots" id="featDots" role="group" aria-label="Feature slides"></div>
+        <span class="showcase-count" id="featCount" aria-live="polite">01 / 06</span>
+      </div>
+    </section>
+
+    <section class="customize section" id="customize" aria-labelledby="customizeTitle">
+      <div class="page-width">
+        <div class="section-heading reveal">
+          <h2 id="customizeTitle">Make It Yours</h2>
+          <p>Build a campus-ready character using the original game sprites.</p>
+        </div>
+
+        <div class="customizer-shell reveal">
+          <form class="custom-controls" id="customizerForm" autocomplete="off">
+            <label class="field-label" for="characterName">Character name</label>
+            <input id="characterName" name="characterName" type="text" maxlength="16" value="Player" aria-describedby="nameHelp">
+            <small id="nameHelp">Up to 16 characters</small>
+
+            <fieldset>
+              <legend>Character base</legend>
+              <div class="segmented" id="genderOptions">
+                <button type="button" data-value="male" aria-pressed="true">Male</button>
+                <button type="button" data-value="female" aria-pressed="false">Female</button>
+              </div>
+            </fieldset>
+
+            <div class="choice-row">
+              <div><span class="field-label">Head style</span><strong id="headLabel">Male 1</strong></div>
+              <div class="stepper"><button type="button" id="headPrev" aria-label="Previous head style">−</button><span id="headCount">1 / 4</span><button type="button" id="headNext" aria-label="Next head style">+</button></div>
+            </div>
+
+            <div class="choice-row">
+              <div><span class="field-label">Course uniform</span><strong id="uniformLabel">MA</strong></div>
+              <div class="stepper"><button type="button" id="uniformPrev" aria-label="Previous uniform">−</button><span id="uniformCount">1 / 6</span><button type="button" id="uniformNext" aria-label="Next uniform">+</button></div>
+            </div>
+
+            <button class="button button-ghost full sculpt-btn" id="sculptHead" type="button"><img class="pixel-art" src="assets/editor/tool-pen.webp" alt="" width="26" height="26" draggable="false">Head Sculpt</button>
+            <p class="asset-note">Head styles include the available skin tone, hairstyle, and hair color from the game art. Use Head Sculpt to redraw your head pixel by pixel.</p>
+            <div class="control-actions">
+              <button class="button button-ghost" id="randomizeCharacter" type="button">Randomize</button>
+              <button class="button button-ghost" id="resetCharacter" type="button">Reset</button>
+            </div>
+            <button class="button button-primary full" id="tryCharacter" type="button">Try Your Character</button>
+          </form>
+
+          <div class="preview-panel">
+            <div class="panel-top"><span>LIVE PREVIEW</span></div>
+            <canvas id="previewCanvas" width="480" height="480" aria-label="Animated character preview room"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo section" id="demo" aria-labelledby="demoTitle">
+      <div class="page-width">
+        <div class="section-heading reveal">
+          <h2 id="demoTitle">Get a Feel for Campus Quest</h2>
+          <p>Explore a small campus room and try lifting and dropping your own character.</p>
+        </div>
+
+        <div class="demo-layout reveal">
+          <div class="screen-frame demo-frame">
+            <div class="game-wrap" id="gameWrap" tabindex="0" aria-label="Campus Quest playable demo. Use WASD or arrow keys to move.">
+              <div class="game-stage">
+                <canvas id="gameCanvas" width="760" height="440"></canvas>
+                <div class="game-hud sr-only"><span id="demoStatus" role="status">Explore the room</span></div>
+              </div>
+              <div class="touch-bar">
+                <div class="dpad" aria-label="Touch movement controls">
+                  <button type="button" data-dir="up" aria-label="Move up">▲</button>
+                  <button type="button" data-dir="left" aria-label="Move left">◀</button>
+                  <button type="button" data-dir="down" aria-label="Move down">▼</button>
+                  <button type="button" data-dir="right" aria-label="Move right">▶</button>
+                </div>
+                <button class="action-button" id="runButton" type="button" aria-label="Hold to run">Run</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="control-guide" aria-label="Demo controls">
+            <div class="guide-item keys">
+              <div class="key-grid"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+              <p><strong>Move</strong>Use WASD or the arrow keys. Hold Shift to run.</p>
+            </div>
+            <div class="guide-item"><span class="guide-icon">E</span><div><p><strong>Talk</strong>Approach the professor and press E or select Talk.</p><button class="talk-button" id="talkButton" type="button" disabled>Talk</button></div></div>
+            <div class="guide-item"><span class="guide-icon" aria-hidden="true">◎</span><p><strong>Lift / Drop</strong>Hold and drag your character, then release.</p></div>
+            <div class="guide-item"><span class="guide-icon guide-shift" aria-hidden="true">⇧</span><p><strong>Run</strong>Hold Shift while moving to run.</p></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="aboutTitle">
+      <div class="page-width about-head reveal">
+        <h2 id="aboutTitle">Campus life, reimagined in pixels.</h2>
+      </div>
+      <div class="page-width about-grid">
+        <div class="about-copy reveal">
+          <p>Campus Quest is a capstone project that transforms the familiar environment of STI College Novaliches into an interactive 2D pixel-art multiplayer experience. Campus exploration, character customization, social interaction, and playful mechanics offer a new way to experience student life.</p>
+          <p>Developed as a student-led multimedia project, Campus Quest combines game design, visual storytelling, digital illustration, animation, and interactive development.</p>
+          <div class="credits"><span>Developer credits</span><strong>Campus Quest Capstone Team</strong></div>
+        </div>
+        <div class="about-art reveal">
+    <ul class="team-grid" aria-label="Campus Quest Capstone Team">
+            <li class="team-member">
+              <img class="pixel-art" src="assets/team/lyndonne.webp" alt="Pixel-art character of Lyndonne Carlo Adena" width="32" height="32" draggable="false">
+              <span class="team-name">Lyndonne Carlo Adena</span>
+            </li>
+            <li class="team-member">
+              <img class="pixel-art" src="assets/team/jheda.webp" alt="Pixel-art character of Jheda Albino" width="32" height="32" draggable="false">
+              <span class="team-name">Jheda Albino</span>
+            </li>
+            <li class="team-member">
+              <img class="pixel-art" src="assets/team/john-carlo.webp" alt="Pixel-art character of John Carlo Fernandez" width="32" height="32" draggable="false">
+              <span class="team-name">John Carlo Fernandez</span>
+            </li>
+            <li class="team-member">
+              <img class="pixel-art" src="assets/team/millan.webp" alt="Pixel-art character of Millan Amiel Suva" width="32" height="32" draggable="false">
+              <span class="team-name">Millan Amiel Suva</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  <div class="he-backdrop" id="headEditor" hidden>
+    <section class="he-panel" role="dialog" aria-modal="true" aria-labelledby="heTitle">
+      <header class="he-header">
+        <h2 id="heTitle"><img class="pixel-art" src="assets/editor/head-editor-title.webp" alt="Head Pixel Editor" draggable="false"></h2>
+        <button class="he-close" id="heClose" type="button" aria-label="Close editor" title="Close editor"><svg viewBox="0 0 12 12" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 1h2v2H1zM9 1h2v2H9zM3 3h2v2H3zM7 3h2v2H7zM5 5h2v2H5zM3 7h2v2H3zM7 7h2v2H7zM1 9h2v2H1zM9 9h2v2H9z"/></svg></button>
+      </header>
+      <div class="he-body">
+        <div class="he-stage-col">
+          <div class="he-stage" id="heStage">
+            <div class="he-zoom" id="heZoom">
+              <canvas id="heCanvas" width="32" height="32" data-mode="pen" aria-label="32 by 32 pixel head editor"></canvas>
+              <canvas id="heOverlay" width="256" height="256" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div class="he-status">
+            <span id="heMode" aria-hidden="true">Pen</span>
+            <div class="he-zoom-ctl" role="group" aria-label="Zoom the canvas">
+              <button type="button" id="heZoomOut" title="Zoom out (-)" aria-label="Zoom out">&minus;</button>
+              <button type="button" id="heZoomReset" title="Reset zoom (0)" aria-label="Reset zoom">100%</button>
+              <button type="button" id="heZoomIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+            </div>
+            <span id="heCoords" aria-hidden="true">X –&nbsp; Y –</span>
+          </div>
+        </div>
+        <div class="he-controls" role="toolbar" aria-label="Pixel tools">
+          <div class="he-tools">
+              <button class="he-tool active" type="button" data-tool="pen" aria-pressed="true" title="Pen (B)" aria-label="Pen"><img src="assets/editor/tool-pen.webp" alt="" draggable="false"></button>
+              <button class="he-tool" type="button" data-tool="eraser" aria-pressed="false" title="Eraser (E)" aria-label="Eraser"><img src="assets/editor/tool-eraser.webp" alt="" draggable="false"></button>
+              <button class="he-tool" type="button" data-tool="bucket" aria-pressed="false" title="Bucket fill (G)" aria-label="Bucket fill"><img src="assets/editor/tool-bucket.webp" alt="" draggable="false"></button>
+              <button class="he-tool" type="button" data-tool="picker" aria-pressed="false" title="Eyedropper (I, or hold Alt)" aria-label="Eyedropper"><img src="assets/editor/tool-picker.webp" alt="" draggable="false"></button>
+            <button class="he-tool" id="heUndo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo"><img src="assets/editor/tool-undo.webp" alt="" draggable="false"></button>
+            <button class="he-tool" id="heRedo" type="button" title="Redo (Ctrl+Y)" aria-label="Redo"><img src="assets/editor/tool-redo.webp" alt="" draggable="false"></button>
+          </div>
+          <div class="he-color-block">
+            <canvas id="heWheel" width="150" height="150" tabindex="0" role="img" aria-label="Colour wheel. Drag to choose a colour, or use the arrow keys."></canvas>
+            <div class="he-wheel-side">
+              <label class="he-label" for="heBrightness">Brightness</label>
+              <input id="heBrightness" type="range" min="0" max="100" value="43">
+              <label class="he-exact" for="heColor">
+                <span class="he-label">Exact colour</span>
+                <output id="heColorValue" for="heColor" aria-live="polite">#201413</output>
+                <span id="heColorSwatch" aria-hidden="true"></span>
+                <input id="heColor" type="color" value="#201413">
+              </label>
+            </div>
+          </div>
+          <div class="he-swatch-rows">
+            <div><p class="he-label">Shades of your colour</p><div class="he-swatch-grid" id="heShades" role="group" aria-label="Shades of the current colour"></div></div>
+            <div><p class="he-label">Basics</p><div class="he-swatch-grid" id="heBasics" role="group" aria-label="Basic colours"></div></div>
+            <div><p class="he-label">Recent colours</p><div class="he-swatch-grid" id="heRecent" role="group" aria-label="Recent colours"></div></div>
+          </div>
+        </div>
+      </div>
+      <footer class="he-footer">
+        <button class="he-img-btn" id="heOpenSlots" type="button" aria-haspopup="dialog" title="Save or load one of 5 head designs" aria-label="Slots"><img src="assets/editor/btn-slots.webp" alt="" draggable="false"></button>
+        <button class="he-img-btn" id="heReset" type="button" aria-label="Reset"><img src="assets/editor/btn-reset.webp" alt="" draggable="false"></button>
+        <button class="he-img-btn" id="heCancel" type="button" aria-label="Cancel"><img src="assets/editor/btn-cancel.webp" alt="" draggable="false"></button>
+        <button class="he-img-btn" id="heApply" type="button" aria-label="Apply"><img src="assets/editor/btn-apply.webp" alt="" draggable="false"></button>
+      </footer>
+      <div class="he-slots" id="heSlots" hidden>
+        <div class="he-slots-card" role="dialog" aria-modal="true" aria-labelledby="heSlotsTitle">
+          <header><h3 id="heSlotsTitle">Head save slots</h3><button class="he-mini" id="heCloseSlots" type="button">Back</button></header>
+          <p class="he-slots-msg" id="heSlotsMsg" role="status" aria-live="polite">Save the head you are drawing into any slot.</p>
+          <ol class="he-slots-list" id="heSlotsList"></ol>
+        </div>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-grid">
+      <div class="footer-brand">
+        <div class="brand"><img class="pixel-art" src="assets/campus-quest-brand-icon.webp" alt=""><span>Campus Quest</span></div>
+        <p>Your Campus. Your Character. Your Quest.</p>
+      </div>
+      <div><h2>Explore</h2><a href="#features">Game Features</a><a href="#customize">Customize</a><a href="#demo">Demo</a><a href="#about">About</a></div>
+      <div><h2>Play</h2><a href="https://sticampusquest.vercel.app/" target="_blank" rel="noopener">Play the Game</a><p>STI College Novaliches</p></div>
+    </div>
+    <div class="page-width footer-bottom"><span>Capstone project acknowledgment</span><span>© 2026 Campus Quest. All rights reserved.</span></div>
+  </footer>
+
+  <script src="head-data.js"></script>
+  <script src="head-editor.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
